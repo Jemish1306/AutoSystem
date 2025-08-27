@@ -1,0 +1,40 @@
+2025-08-06T14:56:00.392Z Sent to jemishmangukiya5757@gmail.com | <fd22eea5-b3d8-ba5f-c824-bad0b8c3c7e7@gmail.com>
+2025-08-06T14:56:07.149Z Sent to example2@yahoo.com | <4437fe40-528e-5517-0100-d9d0897c1040@gmail.com>
+2025-08-06T15:00:53.118Z Sent to jemishmangukiya5757@gmail.com | <ea33dcf7-9d95-d680-4532-2276d36a82ad@gmail.com>
+2025-08-06T15:00:59.962Z Sent to example2@yahoo.com | <b8747d6c-c55d-18b7-83cf-629b774015d1@gmail.com>
+2025-08-26T12:50:10.191Z - ❌ Failed to send email to jemishmangukiya5757@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T12:50:38.680Z - ❌ Failed to send email to jemishmangukiya5757@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:21:48.526Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:21:50.850Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:21:51.409Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:21:54.882Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:21:56.937Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:24:38.783Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:28:00.355Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:28:14.348Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:01.402Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:03.081Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:03.665Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:03.832Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:03.993Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:18.435Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:56.289Z - ❌ Failed to send email to work.devsto@gmail.com via gmail | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:29:58.242Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:30:09.867Z - 🚀 Starting bulk email campaign to 1 recipients via default
+2025-08-26T13:30:09.867Z - ❌ Failed to send email to work.devsto@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:30:09.868Z - 📊 Bulk email campaign completed: 0/1 emails sent successfully
+2025-08-26T13:33:08.152Z - 🚀 Starting bulk email campaign to 1 recipients via default
+2025-08-26T13:33:08.153Z - ❌ Failed to send email to jemishmangukiyajemish5757@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:33:08.153Z - 📊 Bulk email campaign completed: 0/1 emails sent successfully
+2025-08-26T13:38:41.415Z - 🚀 Starting bulk email campaign to 1 recipients via default
+2025-08-26T13:38:41.416Z - ❌ Failed to send email to jemishmangukiya5757@gmail.com via default | Error: nodemailer.createTransporter is not a function
+2025-08-26T13:38:41.417Z - 📊 Bulk email campaign completed: 0/1 emails sent successfully
+2025-08-26T13:42:00.072Z - 🚀 Starting bulk email campaign to 1 recipients via default
+2025-08-26T13:42:11.289Z - ❌ Failed to send email to jemishmangukiya5757@gmail.com via default | Error: Unexpected socket close
+2025-08-26T13:42:11.290Z - 📊 Bulk email campaign completed: 0/1 emails sent successfully
+2025-08-27T14:49:53.362Z - ❌ Failed to send email to jemishmangukiya5757@gmail.com via default | Error: Unexpected socket close
+2025-08-27T14:54:42.712Z - ❌ Failed to send email to jemishmangukiya5757@gmail.com via default | Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 98e67ed59e1d1-3278efd7ab5sm405311a91.9 - gsmtp
+2025-08-27T14:56:10.068Z - ❌ Failed to send email to jemishmangukiya5757@gmail.com via default | Error: Invalid login: 534-5.7.9 Application-specific password required. For more information, go to
+534 5.7.9  https://support.google.com/mail/?p=InvalidSecondFactor d9443c01a7336-248a9e4bc57sm14072705ad.40 - gsmtp
+2025-08-27T14:59:40.918Z - ✅ Email sent to jemishmangukiya5757@gmail.com via default | Message ID: <6f85152f-506e-5471-db6d-5120f0ee56fb@gmail.com>

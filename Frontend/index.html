@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Automation System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn.secondary {
+            background: #48bb78;
+        }
+
+        .btn.secondary:hover {
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+        }
+
+        .logs-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .logs-container {
+            max-height: 400px;
+            overflow-y: auto;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .log-entry.success {
+            border-left-color: #48bb78;
+        }
+
+        .log-entry.error {
+            border-left-color: #f56565;
+        }
+
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .status.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #48bb78;
+        }
+
+        .status.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #f56565;
+        }
+
+        .status.loading {
+            background: #bee3f8;
+            color: #1a365d;
+            border: 2px solid #3182ce;
+        }
+
+        .email-list {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .email-item {
+            background: white;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+            font-size: 14px;
+        }
+
+        .provider-info {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📧 Email Automation System</h1>
+            <p>Professional email marketing and automation platform</p>
+        </div>
+
+        <div class="dashboard">
+            <!-- Single Email Card -->
+            <div class="card">
+                <h2>📨 Send Single Email</h2>
+                <form id="singleEmailForm">
+                    <div class="form-group">
+                        <label for="singleTo">Recipient Email:</label>
+                        <input type="email" id="singleTo" required placeholder="recipient@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="singleSubject">Subject:</label>
+                        <input type="text" id="singleSubject" placeholder="Email Subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="singleMessage">Message:</label>
+                        <textarea id="singleMessage" required placeholder="Your email message here..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="singleFormat">Format:</label>
+                        <select id="singleFormat">
+                            <option value="html">HTML</option>
+                            <option value="text">Plain Text</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="singleProvider">Email Provider:</label>
+                        <select id="singleProvider">
+                            <option value="default">Default SMTP</option>
+                            <option value="gmail">Gmail</option>
+                            <option value="outlook">Outlook</option>
+                            <option value="sendgrid">SendGrid</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Send Email</button>
+                </form>
+            </div>
+
+            <!-- Bulk Email Card -->
+            <div class="card">
+                <h2>📮 Send Bulk Email</h2>
+                <form id="bulkEmailForm">
+                    <div class="form-group">
+                        <label for="bulkEmails">Recipients (one per line):</label>
+                        <textarea id="bulkEmails" required placeholder="email1@example.com&#10;email2@example.com&#10;email3@example.com"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="bulkSubject">Subject:</label>
+                        <input type="text" id="bulkSubject" placeholder="Bulk Email Subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="bulkMessage">Message:</label>
+                        <textarea id="bulkMessage" required placeholder="Your bulk email message here..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="bulkFormat">Format:</label>
+                        <select id="bulkFormat">
+                            <option value="html">HTML</option>
+                            <option value="text">Plain Text</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bulkProvider">Email Provider:</label>
+                        <select id="bulkProvider">
+                            <option value="default">Default SMTP</option>
+                            <option value="gmail">Gmail</option>
+                            <option value="outlook">Outlook</option>
+                            <option value="sendgrid">SendGrid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bulkDelay">Delay between emails (ms):</label>
+                        <input type="number" id="bulkDelay" placeholder="1000" min="0">
+                    </div>
+                    <button type="submit" class="btn">Send Bulk Email</button>
+                </form>
+            </div>
+
+            <!-- Load from File Card -->
+            <div class="card">
+                <h2>📂 Load Recipients from JSON</h2>
+                <div class="provider-info">
+                    <strong>Format:</strong> Upload a JSON file with email addresses<br>
+                    <code>[{"to": "email1@example.com"}, {"to": "email2@example.com"}]</code>
+                </div>
+                <div class="form-group">
+                    <label for="emailFile">Select JSON File:</label>
+                    <input type="file" id="emailFile" accept=".json">
+                </div>
+                <div class="form-group">
+                    <label for="fileSubject">Subject:</label>
+                    <input type="text" id="fileSubject" placeholder="Newsletter Subject">
+                </div>
+                <div class="form-group">
+                    <label for="fileMessage">Message:</label>
+                    <textarea id="fileMessage" required placeholder="Your newsletter message..."></textarea>
+                </div>
+                <button type="button" class="btn secondary" onclick="loadFromFile()">Load & Send Emails</button>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status" class="status"></div>
+
+        <!-- Logs Section -->
+        <div class="logs-section">
+            <h2>📋 Email Logs</h2>
+            <button type="button" class="btn secondary" onclick="loadLogs()" style="width: auto; margin-bottom: 20px;">Refresh Logs</button>
+            <div class="logs-container" id="logsContainer">
+                <p>Click "Refresh Logs" to view recent email activity...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE = window.location.origin + '/api';
+
+        // Status Management
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+            statusEl.style.display = 'block';
+            
+            if (type !== 'loading') {
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Single Email Form
+        document.getElementById('singleEmailForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                to: document.getElementById('singleTo').value,
+                subject: document.getElementById('singleSubject').value,
+                message: document.getElementById('singleMessage').value,
+                format: document.getElementById('singleFormat').value,
+                provider: document.getElementById('singleProvider').value
+            };
+
+            showStatus('Sending email...', 'loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/send-email`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showStatus(`Email sent successfully to ${formData.to}!`, 'success');
+                    document.getElementById('singleEmailForm').reset();
+                } else {
+                    showStatus(`Failed to send email: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+            }
+        });
+
+        // Bulk Email Form
+        document.getElementById('bulkEmailForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const emailsText = document.getElementById('bulkEmails').value;
+            const emails = emailsText.split('\n').map(email => email.trim()).filter(email => email);
+            
+            if (emails.length === 0) {
+                showStatus('Please enter at least one email address', 'error');
+                return;
+            }
+
+            const formData = {
+                emails: emails,
+                subject: document.getElementById('bulkSubject').value,
+                message: document.getElementById('bulkMessage').value,
+                format: document.getElementById('bulkFormat').value,
+                provider: document.getElementById('bulkProvider').value,
+                delay: parseInt(document.getElementById('bulkDelay').value) || 1000
+            };
+
+            showStatus(`Sending bulk email to ${emails.length} recipients...`, 'loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/send-bulk-email`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const summary = result.data.summary;
+                    showStatus(
+                        `Bulk email completed! ${summary.successful}/${summary.total} emails sent (${summary.successRate} success rate)`,
+                        'success'
+                    );
+                    document.getElementById('bulkEmailForm').reset();
+                    loadLogs(); // Refresh logs
+                } else {
+                    showStatus(`Failed to send bulk email: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+            }
+        });
+
+        // Load from File
+        async function loadFromFile() {
+            const fileInput = document.getElementById('emailFile');
+            const subject = document.getElementById('fileSubject').value;
+            const message = document.getElementById('fileMessage').value;
+
+            if (!fileInput.files[0]) {
+                showStatus('Please select a JSON file', 'error');
+                return;
+            }
+
+            if (!message) {
+                showStatus('Please enter a message', 'error');
+                return;
+            }
+
+            try {
+                const fileContent = await fileInput.files[0].text();
+                const emailData = JSON.parse(fileContent);
+                
+                if (!Array.isArray(emailData)) {
+                    showStatus('JSON file must contain an array of email objects', 'error');
+                    return;
+                }
+
+                const emails = emailData.map(item => item.to || item.email).filter(Boolean);
+                
+                if (emails.length === 0) {
+                    showStatus('No valid email addresses found in the file', 'error');
+                    return;
+                }
+
+                const formData = {
+                    emails: emails,
+                    subject: subject,
+                    message: message,
+                    format: 'html',
+                    provider: 'default',
+                    delay: 1000
+                };
+
+                showStatus(`Sending emails to ${emails.length} recipients from file...`, 'loading');
+
+                const response = await fetch(`${API_BASE}/send-bulk-email`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const summary = result.data.summary;
+                    showStatus(
+                        `File-based email campaign completed! ${summary.successful}/${summary.total} emails sent (${summary.successRate} success rate)`,
+                        'success'
+                    );
+                    loadLogs(); // Refresh logs
+                } else {
+                    showStatus(`Failed to send emails: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`Error processing file: ${error.message}`, 'error');
+            }
+        }
+
+        // Load Logs
+        async function loadLogs() {
+            try {
+                const response = await fetch(`${API_BASE}/logs`);
+                const result = await response.json();
+
+                const logsContainer = document.getElementById('logsContainer');
+
+                if (result.success && result.data.length > 0) {
+                    logsContainer.innerHTML = result.data.map(log => {
+                        const type = log.message.includes('✅') ? 'success' : 
+                                   log.message.includes('❌') ? 'error' : '';
+                        return `
+                            <div class="log-entry ${type}">
+                                <strong>${log.timestamp}</strong><br>
+                                ${log.message}
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    logsContainer.innerHTML = '<p>No logs available.</p>';
+                }
+            } catch (error) {
+                document.getElementById('logsContainer').innerHTML = 
+                    `<p>Error loading logs: ${error.message}</p>`;
+            }
+        }
+
+        // Load logs on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLogs();
+        });
+    </script>
+</body>
+</html>
